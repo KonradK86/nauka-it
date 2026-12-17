@@ -1,83 +1,71 @@
-# Git
+# GIT
 
 Data: 10.12.2026-15.12.2026
 
 ## Co zrobiłem
-- Przerobiłem tutorial dla początkujących na platformie learngitbranching.
-
-## Co poznałem
-- Komendy Gita.
-- Do wizualizacji "drzewa" można użyć VS Code (sekcja Graph w Source Control), komendy `git log --oneline --graph --all` albo programów TortoiseGit lub Fork.
+- przerobiłem tutorial dla początkujących na platformie learngitbranching 
+  
+## Co poznałem 
+- komendy do GITa
+- do wizualizacji "drzewa" można użyć opcji VS Code (sekcja Graph w Source Control) albo komenda git log --oneline --graph --all alternatywnie programów TortoiseGita lub Forka
 
 ## Czego się nauczyłem
-
-### Podstawy
-- `git add <plik>` (dodaje plik do poczekalni, czyli wybiera, co ma trafić do commita)
-- `git commit` (tworzy commit z plików dodanych przez `git add`)
-- `git status` (pokazuje stan zmian), przykład:
-  ```
-  Changes not staged for commit:
-  modified: app.js
-  modified: styles.css
-  ```
-- `git log` (pokazuje historię commitów)
-- Plik `.gitignore`: lista plików, których Git ma nie śledzić (hasła, logi, pliki tymczasowe)
-
-### Gałęzie i HEAD
-- `git branch <nazwa-gałęzi>` (tworzy gałąź)
-- `git switch <nazwa-gałęzi>` (przełącza między gałęziami)
-- `git switch -c <nazwa-gałęzi>` (obie poprzednie komendy w jednej)
-- `git merge <gałąź>` (łączy wskazaną gałąź z gałęzią, na której stoję, tworząc commit łączący)
-- `git rebase <gałąź>` (kopiuje commity z mojej gałęzi i dokleja je na końcu innej gałęzi, dzięki czemu historia jest jedną prostą linią)
-- `git rebase main bugFix` (przełącza się na bugFix i wykonuje rebase na main w jednym kroku; skrót dla `git switch bugFix` i `git rebase main`)
-- `git rebase -i HEAD~4` (interaktywny rebase: pozwala zmienić kolejność ostatnich 4 commitów, usunąć niektóre albo połączyć kilka w jeden)
-- `git cherry-pick <commit1> <commit2> <...>` (kopiuje wskazane commity i dokleja je w miejscu, gdzie stoi HEAD)
-- `git switch --detach <commit>` (przenosi HEAD na wskazany commit, HEAD jest wtedy odłączony od gałęzi)
-- `git switch --detach main^` lub `main~1` (przenosi HEAD o jeden commit wstecz od main); `main^^` lub `main~2` (o dwa commity wstecz)
-- `git branch -f <gałąź> <commit>`, np. `git branch -f main HEAD~3` (przesuwa gałąź "na siłę" na wskazany commit, tu: 3 commity za HEAD)
-
-### Cofanie zmian
-- `git restore <plik>` (kasuje niezacommitowane zmiany w pliku, bezpowrotnie)
-- `git restore --staged <plik>` (wyjmuje plik z poczekalni, czyli cofa `git add`; zmiany w pliku zostają nietknięte)
-- `git checkout -- <plik>` (stara wersja `git restore <plik>`: kasuje zmiany w pliku bezpowrotnie)
-- `git reset HEAD <plik>` (stara wersja `git restore --staged <plik>`: cofa `git add`, zmiany zostają)
-- `git reset HEAD~1` (przesuwa gałąź o jeden commit wstecz, a późniejszy commit znika z historii; dobre dla commitów, których jeszcze nie wysłałem)
-- `git revert HEAD` (tworzy nowy commit C2', który odwraca ostatni commit C2; dobre przy pracy z innymi, gdy commit jest już na serwerze)
-- `git revert HEAD~1` (tak samo, ale odwraca przedostatni commit)
-- `git commit --amend` (zastępuje ostatni commit C nowym C', np. przy niewielkiej poprawce; stary C znika z gałęzi). Ostrzeżenie: nie używać na commitach już wysłanych na GitHuba, z tego samego powodu co `reset`.
-
-### Tagi i szukanie błędów
-- `git tag v1 C1` (oznacza commit C1 trwałą etykietą v1, np. wersję wydania)
-- `git describe` (opisuje, gdzie jestem względem najbliższego tagu: nazwa tagu, liczba commitów od niego i skrót commita)
+- `git commit` (tworzenie commita)
+- `git branch <nazwa-gałęzi>` (tworzenie gałęzi)
+- `git switch` (przełączanie między gałęziami)
+- `git switch -c <nazwa-gałęzi>` obie poprzednie komendy w jednej
+- `git merge` (łączenie gałęzi)
+- `git rebase` (łączenie gałęzi, prosta ścieżka, odcięcie i scalenie) inaczej kopiuje commity z mojej gałęzi i dokleja je na końcu innej gałęzi, dzięki czemu historia jest jedną prostą linią
+- `git switch` --detach <nazwa> (przenoszenie HEADa)
+- `git log`
+- `git switch` --detach main^ lub ^^ lub ~1 (przenoszenie HEADa o w przypadku ^ lub ~1 jeden poziom niżej a ^^ lub ~2 dwa poziomy niżej)
+- `git branch -f main HEAD~3 lub -f <nazwa> <nazwa>` (forsowanie gałęzi "na siłę")
+- `git reset HEAD~1` (resetowanie zmian w commitach i powrót do poprzednich - dobre jeżeli pracuje na komputerze sam)
+- `git revert HEAD~1` (odwrócenie C-C'- dobre przy pracy wspólnej z innymi na serwerze) *(HEAD~1 - jeden do tyłu C1-C2-C1', HEAD do przodu C1-C2-C2') git revert HEAD tworzy nowy commit C2', który odwraca ostatni commit C2. git revert HEAD~1 odwraca przedostatni
+- `git cherry-pick <Commit1> <Commit2> <...> `(przenoszenie zmian poza lokalizacją HEAD) inaczej kopiuje wskazane commity i dokleja je w miejscu, gdzie stoi HEAD
+- `git rebase -i HEAD~4` (interaktywne skopiowanie, przebazowanie commitów) inaczej pozwala zmienić kolejność ostatnich commitów, usunąć niektóre albo połączyć kilka w jeden
+- `git add` (co ma być dodane)
+- `git status` (status zmian) np.
+Changes not staged for commit:
+modified: app.js
+modified: styles.css
+.gitignore (rzeczy które chcemy nie zapisywać hasła, logi, śmieci)
+- `git restore <file>` (wyrzuca zmiany bezpowrotnie)
+- `git restore --staged <file>` (wyjmuje plik z poczekalni, czyli cofa git add. Zmiany w pliku zostają nietknięte)
+- `git reset HEAD <file>` (stara wersja `git restore --staged <file>`: cofa git add, zmiany zostają)
+- `git checkout -- <file>` (stara wersja `git restore <file>`: kasuje zmiany w pliku bezpowrotnie)
+- `git commit --amend` (dokonanie niewielkiej zmiany C-C' gdzi C jest usuwane) ostrzeżenie: nie używać na commitach już wysłanych na GitHuba, z tego samego powodu co reset
+- `git tag V1 C1` (zaznaczanie ważnych miejsc)
+- `git describe` (opisywanie gdzie jesteśmy miedzy tagami "przodkami")
 - `git bisect` (szuka metodą połowienia commita, który wprowadził błąd)
-
-### Praca ze zdalnym repozytorium
-- `git clone <adres>` (klonuje, czyli kopiuje zdalne repozytorium na mój komputer)
-- `git fetch` (pobiera dane ze zdalnego repozytorium i aktualizuje moje zdalne gałęzie, np. `origin/main`)
-- `git pull` (pobiera i łączy jednocześnie: to `git fetch` i `git merge` w jednym). Po samym `git fetch` pobrane commity można wcielić na trzy sposoby: `git merge o/main`, `git rebase o/main` albo `git cherry-pick o/main`. `git pull` robi to przez merge.
+- `git rebase main bugFix` przełącza się na bugFix i wykonuje rebase na main w jednym kroku - to skrót dla git switch bugFix; git rebase main
+- `git clone` (klonowanie)
+- `git fetch` (pobieranie danych ze zdalnego repozytorium, aktualizuje miejsce, które wskazują nasze zdalne gałęzie)
+- `git pull` (jest to pobieranie i mergowanie jednocześnie łączy komendy git fetch i git merge w jedno) (git cherry-pick o/main
+git rebase o/main git merge o/main) git fetch możesz wcielić pobrane commity na trzy sposoby, a git pull robi to przez merge
+- `git fakeTeamwork` (symulacja pracy, komenda tylko w samouczku leargitbranching)
+- `git push` -wypycha z repozytorium lokalnego  na zdalne commita
 - `git pull --rebase` (zastępuje git fetch i git rebase lub git fetch i git merge)
-- `git push` (wypycha z repozytorium lokalnego na zdalne moje commity, których tam jeszcze nie ma)
-- `git switch -c totallyNotMain o/main` (tworzy gałąź śledzącą zdalną gałąź `origin/main`)
-- `git branch -u o/main foo` (drugi sposób: ustawia śledzenie dla gałęzi foo, która już istnieje)
-- `git push <remote> <place>`, np. `git push origin main` (argumenty push: dokąd i którą gałąź wysłać)
-- `git push origin <source>:<destination>` (wysyła commity z mojej lokalnej gałęzi source do zdalnej gałęzi destination)
-- `git fetch origin <source>:<destination>` (pobiera zdalną gałąź source do mojej lokalnej gałęzi destination)
-- `git push origin :side` (kasuje zdalną gałąź side)
-- `git fetch origin :bugFix` (tworzy lokalną gałąź bugFix)
-- `git pull origin foo` (to samo co `git fetch origin foo` i `git merge o/foo`)
-- `git fakeTeamwork` (symulacja pracy kolegi; komenda istnieje tylko w samouczku learngitbranching)
+- `git switch -c totallyNotMain o/main` (tworzenie gałęzi śledzącej zdalny origin main)
+- git branch -u o/main foo (drugi sposób na ustawianie śledzenia dla gałęzi, która już istnieje)
+- `git push <remote> <place>` (do argumentów push)
+- `git push origin <source>:<destination>` (wypychanie na zdalne origin źródła z jednej gałęzi na inną)
+-  `git fetch origin <source>:<destination>`
+-  `git push origin :side` (kasowanie gałęzi) 
+-  `git fetch origin :bugFix` (tworzenie gałęzi)
+-  `git pull origin foo` nie różni się od: git fetch origin foo; git merge o/foo
+  
 
 ## Problemy i jak je rozwiązałem
-- Problemy z zapamiętaniem wszystkich komend: przerabiałem niektóre zadania po kilka razy, ogólna powtórka po kilku dniach.
+- problemy z zapamiętaniem wszystkich komend, przerabiałem niektóre zadania po kilka razy, ogólna powtórka po kilku dniach 
 
 ## Notatki
-- `git commit` tworzy nowy commit, czyli zapisaną wersję plików dodanych wcześniej przez `git add`, z opisem zmiany. Działa tylko lokalnie.
-- `git push` wysyła do repozytorium zdalnego te moje commity, których tam jeszcze nie ma.
-- HEAD pokazuje "tu teraz jestem w historii". Zwykle wskazuje gałąź, np. main.
-- `git checkout <commit>` przenosi HEAD na wskazany commit, a pliki w folderze wyglądają jak w tym commicie. HEAD jest wtedy odłączony od gałęzi (detached HEAD), więc służy to do oglądania, a nie do pracy. Wracam przez `git checkout main`.
-- main to moja lokalna gałąź główna. Na GitHubie też jest gałąź main, ale mowa o tej na moim komputerze. Na niej robię commity.
-- origin/main pokazuje stan z ostatniego kontaktu z GitHubem, a nie stan bieżący. Jeśli kolega wysłał coś godzinę temu, a ja od tamtej pory nie zrobiłem `git fetch` ani `git pull`, moje origin/main o tym nie wie. Na origin/main nie robi się commitów, Git sam ją przesuwa.
-- `git fetch` pobiera z repozytorium zdalnego commity, których nie mam. Nie zmienia gałęzi main ani plików w folderze, aktualizuje tylko origin/main. Dowiaduję się, co się zmieniło na GitHubie, ale moja praca stoi w miejscu.
-- `git pull` to `git fetch` i od razu `git merge`. Pobiera commity, aktualizuje origin/main, a potem łączy je z gałęzią, na której stoję. Dopiero wtedy pliki w folderze się zmieniają.
-- `git reset` przesuwa gałąź do wcześniejszego commita, a późniejsze commity znikają z historii. Pliki zostają, chyba że użyję `--hard`. Używam go do commitów, których jeszcze nie wysłałem.
-- `git revert` tworzy nowy commit, który odwraca zmiany wskazanego commita. Historia zostaje nietknięta. Używam go do commitów, które są już na GitHubie.
+- git commit tworzy nowy commit, czyli zapisaną wersję plików dodanych wcześniej przez git add, z opisem zmiany. Działa tylko lokalnie.
+- git push wysyła do repozytorium zdalnego te moje commity, których tam jeszcze nie ma
+- head pokazuje "tu teraz jestem w historii" 
+- git checkout <commit> przenosi HEAD na wskazany commit, a pliki w folderze wyglądają jak w tym commicie. HEAD jest wtedy odłączony od gałęzi (detached HEAD), więc służy to do oglądania, a nie do pracy. Wracam przez git checkout main.
+- main to moja lokalna gałąź główna. Na GitHubie też jest gałąź main, ale mowa jest o tej na moim komputerze. Na niej robię commity. Origin/main pokazuje stan z ostatniego kontaktu z GitHubem, a nie stan bieżący. Jeśli kolega wysłał coś godzinę temu, a ja od tamtej pory nie zrobiłem git fetch ani git pull, moje origin/main o tym nie wie. Na origin/main nie robi się commitów, Git sam ją przesuwa.
+- fetch pobiera z repozytorium zdalnego commity, których nie mam. Fetch nie robi: nie zmienia gałęzi main ani plików w folderze. Aktualizuje tylko origin/main. Czyli dowiaduje się, co się zmieniło na GitHubie, ale praca stoi w miejscu.
+- git pull to git fetch i od razu git merge. Pobiera commity, aktualizuje origin/main, a potem łączy je z gałęzią main. Dopiero wtedy pliki w folderze się zmieniają
+- git reset przesuwa gałąź do wcześniejszego commita, a późniejsze commity znikają z historii. Pliki zostają, chyba że użyję --hard. Używam go do commitów, których jeszcze nie wysłałem.
+- git revert tworzy nowy commit, który odwraca zmiany wskazanego commita. Historia zostaje nietknięta. Używam go do commitów, które są już na GitHubie.

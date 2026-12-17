@@ -1,13 +1,13 @@
-# Przygotowanie środowiska
+# Nauka Gita i Branchy
 
-Data: 10.12.2026
+Data: 11.12.2026
 
 ## Co zainstalowałem
 | Narzędzie | Do czego służy |
 | --- | --- |
 | VS Code | edytor kodu i notatek |
 | Git | wersjonowanie plików na moim komputerze |
-| GitHub | przechowywanie repozytoriów w sieci, portfolio | "Czego się nauczyłem" pisz własnymi słowami, bez kopiowania z czatu, bo o to chodzi w metodzie z planu.
+| GitHub | przechowywanie repozytoriów w sieci, portfolio | 
 
 ## Rozszerzenia VS Code
 - Markdown All in One: podgląd i skróty do Markdowna
