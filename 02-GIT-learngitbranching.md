@@ -83,3 +83,4 @@ Data: 10.12.2026-15.12.2026
 - `git revert` tworzy nowy commit, który odwraca zmiany wskazanego commita. Historia zostaje nietknięta. Używam go do commitów, które są już na GitHubie.
 
 Próba synchronizacji
+Próba synchronizacji 2
