@@ -81,3 +81,5 @@ Data: 10.12.2026-15.12.2026
 - `git pull` to `git fetch` i od razu `git merge`. Pobiera commity, aktualizuje origin/main, a potem łączy je z gałęzią, na której stoję. Dopiero wtedy pliki w folderze się zmieniają.
 - `git reset` przesuwa gałąź do wcześniejszego commita, a późniejsze commity znikają z historii. Pliki zostają, chyba że użyję `--hard`. Używam go do commitów, których jeszcze nie wysłałem.
 - `git revert` tworzy nowy commit, który odwraca zmiany wskazanego commita. Historia zostaje nietknięta. Używam go do commitów, które są już na GitHubie.
+
+Próba synchronizacji
