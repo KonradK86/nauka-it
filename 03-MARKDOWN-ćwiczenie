@@ -44,3 +44,5 @@ SELECT * FROM klienci WHERE miasto = 'Łódź';
 - [x] samouczek Markdown
 - [ ] SQL
 - [ ] PostgreSQL
+
+:)
