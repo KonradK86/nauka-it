@@ -19,9 +19,10 @@ _**`git status`**_
 >"ostrzeżenie, że git reset --hard kasuje zmiany, w linii zaczynającej się od znaku większości."
 
 Lista zadań 
-[x] VS Code,
-[x] Git,
-[x] samouczek Markdown
+- [x] VS Code,
+- [x] Git,
+- [x] samouczek Markdown
+
 ---  
 ## SQL
 
@@ -35,5 +36,7 @@ Lista zadań
 |DELETE| komunikat o cofaniu, usuwaniu danych lub zmian|
 
 Lista zadań 
-[ ] SQL,
-[ ] PostgreSQL,
+- [ ] SQL,
+- [ ] PostgreSQL,
+
+! [Certyfikat](learn-git-branching-certificate-konrad-krasucki.png)
