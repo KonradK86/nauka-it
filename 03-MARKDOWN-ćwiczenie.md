@@ -36,6 +36,7 @@ SELECT * FROM klienci WHERE miasto = 'Łódź';
 |DELETE| usuwa zasób|
 
 ![Certyfikat](../learn-git-branching-certificate-konrad-krasucki.png)
+
 [GitHub Docs](https://docs.github.com/pl)
 
 ### Lista zadań 
