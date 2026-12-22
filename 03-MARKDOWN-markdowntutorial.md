@@ -6,7 +6,7 @@ Data: 21.12.2026
 - Przerobiłem tutorial dla początkujących na platformie markdowntutorial.com
 
 ## Co poznałem
-- składnię/sty;izację w markdown
+- składnię/stylizację w markdown
 
 
 ## Czego się nauczyłem
@@ -51,23 +51,22 @@ aby grawis był grupowany razem należy znak `>` tworzyć w pustych linijkach np
 * [x] markdown
 * [ ] markdown
 
-- `nowa linia + 2x spacja` - (tworzenie miękkiego akapitu) 
-- `nowa linia` - (tworzenie twardego akapitu)
+- `nowa linia + 2x spacja` - (tworzenie twardego akapitu) 
+- `nowa linia + Enter` - (tworzenie miękkiego akapitu)
 - `|` - (tworzenie tabel) np.
   
 | Metoda | Do czego |
 | ---: |:--- |
 | GET | pobranie danych |
 | POST | utworzenie zasobu |
-dwukropek w separatorze ustawiają wyrównanie: lewo :---, środek :---:, prawo ---:,
+
+dwukropki w separatorze ustawiają wyrównanie: lewo :---, środek :---:, prawo ---:,
 - `---` - (tworzenie linii poziomej) np.
+    
 ---
 - ` ```sql
 SELECT * FROM klienci WHERE miasto = 'Łódź';
 ``` ` - tworzenie bloku kodu
-
-## Notatki
-
 
 ## Z czym miałem problemy i jak je rozwiązałem
 Nie było problemów
