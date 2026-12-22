@@ -62,6 +62,9 @@ aby grawis był grupowany razem należy znak `>` tworzyć w pustych linijkach np
 dwukropek w separatorze ustawiają wyrównanie: lewo :---, środek :---:, prawo ---:,
 - `---` - (tworzenie linii poziomej) np.
 ---
+- ` ```sql
+SELECT * FROM klienci WHERE miasto = 'Łódź';
+``` ` - tworzenie bloku kodu
 
 ## Notatki
 
