@@ -35,7 +35,7 @@ SELECT * FROM klienci WHERE miasto = 'Łódź';
 |PUT| zastępuje cały zasób|
 |DELETE| usuwa zasób|
 
-![Certyfikat](../learn-git-branching-certificate-konrad-krasucki.png)
+![Certyfikat](learn-git-branching-certificate-konrad-krasucki.png)
 
 [GitHub Docs](https://docs.github.com/pl)
 
